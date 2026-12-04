@@ -35,12 +35,40 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+
   images:
     needs: [backend, frontend]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     env:
       POSTGRES_PASSWORD: ci-dummy
       SECRET_KEY: ci-dummy
     steps:
       - uses: actions/checkout@v5
       - run: docker compose build
+      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          image-ref: cancer-support-platform-backend
+          version: v0.69.3
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          image-ref: cancer-support-platform-frontend
+          version: v0.69.3
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for name in backend frontend; do
+            image="ghcr.io/ace18903/cancer-support-platform-$name:${{ github.sha }}"
+            docker tag "cancer-support-platform-$name" "$image"
+            docker push "$image"
+          done
