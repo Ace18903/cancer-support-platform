@@ -1,0 +1,12 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: support, namespace: argocd}
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Ace18903/cancer-support-platform.git
+    targetRevision: main
+    path: infrastructure/kubernetes
+  destination: {server: https://kubernetes.default.svc, namespace: default}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
