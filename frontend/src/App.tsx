@@ -53,6 +53,7 @@ export default function App() {
   if (!token) return (
     <main>
       <h1>Welcome</h1>
+      <p>A quiet place to keep track of your care. Take your time.</p>
       <p role="alert">{message}</p>
       <form onSubmit={account}>
         <label>Email <input name="email" type="email" required /></label>
@@ -62,7 +63,7 @@ export default function App() {
         <p>New here? Tick both boxes:</p>
         <label><input name="adult" type="checkbox" /> I am 18 or older</label><br />
         <label><input name="consent" type="checkbox" /> I agree to my data being stored</label><br />
-                <button value="new">Create account</button>
+                <button value="new" className="quiet">Create account</button>
       </form>
       <Support />
     </main>
@@ -86,7 +87,7 @@ export default function App() {
           })}>Remove</button></li>
       ))}</ul>
             <Journal api={api} />
-      <button onClick={() => { setToken(''); setItems([]) }}>Log out</button>
+      <button className="quiet" onClick={() => { setToken(''); setItems([]) }}>Log out</button>
       <Support />
     </main>
   )
