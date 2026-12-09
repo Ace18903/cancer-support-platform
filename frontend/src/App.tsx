@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react'
+import Journal from './Journal'
+import Support from './Support'
 
 type Appt = { id: number; title: string; starts_at: string }
 
@@ -60,8 +62,9 @@ export default function App() {
         <p>New here? Tick both boxes:</p>
         <label><input name="adult" type="checkbox" /> I am 18 or older</label><br />
         <label><input name="consent" type="checkbox" /> I agree to my data being stored</label><br />
-        <button value="new">Create account</button>
+                <button value="new">Create account</button>
       </form>
+      <Support />
     </main>
   )
 
@@ -82,7 +85,9 @@ export default function App() {
             await load()
           })}>Remove</button></li>
       ))}</ul>
+            <Journal api={api} />
       <button onClick={() => { setToken(''); setItems([]) }}>Log out</button>
+      <Support />
     </main>
   )
 }

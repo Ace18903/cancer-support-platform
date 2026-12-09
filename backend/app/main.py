@@ -14,3 +14,8 @@ app.include_router(auth_router)
 from app.appointments import router as appointments_router  # noqa: E402
 
 app.include_router(appointments_router)
+
+
+from app.journal import router as journal_router  # noqa: E402
+
+app.include_router(journal_router)
