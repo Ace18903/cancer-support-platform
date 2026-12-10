@@ -44,7 +44,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ghcr.io/ace18903/cancer-support-platform-backend:1342d68cecf96f90d2f7b68c0cee4b7f7b3a2ca9
+          image: ghcr.io/ace18903/cancer-support-platform-backend:8f3d76570359868ec5cc39cfa4542ba461ea16d3
           env: [{name: DB_HOST, value: db}]
           envFrom: [{secretRef: {name: app-secrets}}]
           readinessProbe: {httpGet: {path: /health, port: 8000}}
@@ -65,7 +65,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/ace18903/cancer-support-platform-frontend:1342d68cecf96f90d2f7b68c0cee4b7f7b3a2ca9
+          image: ghcr.io/ace18903/cancer-support-platform-frontend:8f3d76570359868ec5cc39cfa4542ba461ea16d3
           readinessProbe: {httpGet: {path: /, port: 80}}
 ---
 apiVersion: v1
